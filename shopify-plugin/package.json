@@ -1,0 +1,49 @@
+{
+  "name": "virtual-fitting-room-shopify",
+  "version": "1.0.0",
+  "description": "Shopify app for Virtual Fitting Room integration",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "shopify app dev",
+    "build": "shopify app build",
+    "deploy": "shopify app deploy",
+    "generate": "shopify app generate",
+    "preview": "npm run build && shopify app preview",
+    "lint": "eslint . --ext .js,.ts,.tsx",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@shopify/polaris": "^11.0.0",
+    "@shopify/app-bridge": "^3.7.0",
+    "@shopify/app-bridge-react": "^3.7.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "graphql": "^16.6.0",
+    "@apollo/client": "^3.7.0",
+    "axios": "^1.4.0"
+  },
+  "devDependencies": {
+    "@shopify/cli": "^3.48.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "typescript": "^5.1.0",
+    "eslint": "^8.44.0",
+    "vite": "^4.3.0",
+    "@vitejs/plugin-react": "^4.0.0"
+  },
+  "author": "Virtual Fitting Room Team",
+  "license": "MIT",
+  "shopify": {
+    "app_url": "https://virtual-fitting-room.example.com",
+    "application_url": "https://virtual-fitting-room.example.com/auth/shopify/callback",
+    "embedded": true,
+    "scopes": [
+      "read_products",
+      "write_products",
+      "read_customers",
+      "write_script_tags",
+      "read_themes",
+      "write_themes"
+    ]
+  }
+}

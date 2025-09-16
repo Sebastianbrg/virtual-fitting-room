@@ -1,0 +1,53 @@
+{
+  "name": "virtual-fitting-room-web",
+  "version": "1.0.0",
+  "description": "Web platform for virtual fitting room with 3D avatar visualization",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "jest",
+    "lint": "eslint src --ext .js,.jsx,.ts,.tsx",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@babylonjs/core": "^6.35.0",
+    "@babylonjs/gui": "^6.35.0",
+    "@babylonjs/havok": "^1.0.0",
+    "@babylonjs/loaders": "^6.35.0",
+    "@babylonjs/materials": "^6.35.0",
+    "axios": "^1.6.0",
+    "framer-motion": "^10.16.4",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-query": "^3.39.3",
+    "styled-components": "^6.1.1",
+    "zustand": "^4.4.7"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.37",
+    "@types/react-dom": "^18.2.15",
+    "@typescript-eslint/eslint-plugin": "^6.10.0",
+    "@typescript-eslint/parser": "^6.10.0",
+    "@vitejs/plugin-react": "^4.1.1",
+    "autoprefixer": "^10.4.21",
+    "eslint": "^8.53.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.4",
+    "jest": "^29.7.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.13",
+    "typescript": "^5.2.2",
+    "vite": "^4.5.0"
+  },
+  "keywords": [
+    "virtual-fitting-room",
+    "3d-avatar",
+    "lidar",
+    "babylon.js",
+    "e-commerce"
+  ],
+  "author": "Virtual Fitting Room Team",
+  "license": "MIT"
+}
