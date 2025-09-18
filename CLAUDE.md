@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a multi-platform virtual fitting room solution using LiDAR scanning for accurate body measurements and 3D avatar generation. The project consists of 4 main components:
+This is a multi-platform virtual fitting room solution using camera-based body measurement for accurate body measurements and 3D avatar generation. The project consists of 4 main components:
 
-1. **iOS Scanner App** (`ios-scanner/`): Swift + ARKit app for LiDAR body scanning on iPhone Pro models
+1. **iOS Scanner App** (`ios-scanner/`): Swift + ARKit app for camera-based body scanning on all iPhone models
 2. **Web Platform** (`web-platform/`): React + TypeScript + Babylon.js for 3D avatar visualization
 3. **Backend API** (`api/`): Node.js + Express + MongoDB REST API with Redis caching
 4. **Shopify Plugin** (`shopify-plugin/`): Shopify app for e-commerce integration
@@ -50,7 +50,7 @@ npm run type-check   # TypeScript type checking
 ### iOS App (`ios-scanner/FittingRoomScanner/`)
 ```bash
 open FittingRoomScanner.xcodeproj  # Open in Xcode
-# Build and run requires iPhone Pro device with LiDAR
+# Build and run works on all iPhone models with camera
 ```
 
 ## Architecture Overview
@@ -72,6 +72,7 @@ open FittingRoomScanner.xcodeproj  # Open in Xcode
 
 ### Key Technologies
 - **3D Rendering**: Babylon.js with Havok physics engine for cloth simulation
+- **Body Measurement**: Computer vision-based measurement extraction from camera photos
 - **State Management**: Zustand for React state
 - **Authentication**: JWT tokens with bcryptjs password hashing
 - **Database**: MongoDB with Mongoose ODM + Redis for caching
@@ -87,7 +88,7 @@ The API requires these environment variables (see `api/.env.example`):
 - `SHOPIFY_API_KEY`, `SHOPIFY_API_SECRET` - Shopify integration
 
 ### Data Flow
-1. **iOS App**: Captures LiDAR point cloud → Extracts body measurements → Uploads to API
+1. **iOS App**: Captures camera images → Analyzes body measurements with computer vision → Uploads to API
 2. **API**: Stores encrypted measurements → Generates 3D avatar mesh → Stores in S3
 3. **Web Platform**: Loads avatar mesh → Renders in Babylon.js → Simulates clothing fit
 4. **Shopify Plugin**: Embeds web widget → Communicates with API → Shows fit recommendations

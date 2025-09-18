@@ -29,7 +29,7 @@ const createAvatarSchema = Joi.object({
     analytics: Joi.boolean().default(true),
   }).default({}),
   metadata: Joi.object({
-    scanMethod: Joi.string().valid('lidar', 'manual', 'photo').required(),
+    scanMethod: Joi.string().valid('camera', 'manual', 'photo').required(),
     deviceInfo: Joi.string().optional(),
     accuracy: Joi.number().min(0).max(1).optional(),
   }).required(),

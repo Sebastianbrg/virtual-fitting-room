@@ -5,7 +5,7 @@ import '@babylonjs/core/Cameras/Inputs/arcRotateCameraMouseWheelInput';
 import '@babylonjs/core/Cameras/Inputs/arcRotateCameraPointersInput';
 import '@babylonjs/loaders/glTF';
 import { useAvatarStore } from '../stores/avatarStore';
-import { AvatarMeshGenerator } from '../utils/avatarMeshGenerator';
+import { ImprovedAvatarGenerator, HumanoidAvatarGenerator } from '../utils/improvedAvatarGenerator';
 import { ClothingSimulator } from '../utils/clothingSimulator';
 import { ClothingItem } from '../types/index';
 
@@ -105,19 +105,24 @@ export const BabylonViewer: React.FC<BabylonViewerProps> = ({
     const camera = new ArcRotateCamera(
       'camera',
       -Math.PI / 2,
-      Math.PI / 2.5,
-      3,
-      Vector3.Zero(),
+      Math.PI / 2.2,
+      2.5,
+      new Vector3(0, 0.5, 0), // Look at center of human body
       scene
     );
-    
+
     // Set camera as the active camera
     scene.activeCamera = camera;
-    camera.setTarget(Vector3.Zero());
-    camera.lowerRadiusLimit = 1;
-    camera.upperRadiusLimit = 10;
-    
-    // Camera controls will be automatically handled by Babylon.js
+    camera.setTarget(new Vector3(0, 0.5, 0)); // Target center of avatar
+    camera.lowerRadiusLimit = 1.5;
+    camera.upperRadiusLimit = 8;
+    camera.wheelPrecision = 50; // Smoother zoom
+
+    // Attach camera controls to canvas properly
+    if (canvasRef.current) {
+      camera.attachControls(canvasRef.current, true);
+    }
+
     console.log('Camera setup complete - interactive controls enabled');
   };
 
@@ -166,17 +171,29 @@ export const BabylonViewer: React.FC<BabylonViewerProps> = ({
       avatarMeshRef.current.dispose();
     }
 
-    const avatarGenerator = new AvatarMeshGenerator();
-    const avatarMesh = await avatarGenerator.generateMesh(measurements, sceneRef.current);
+    // Try humanoid avatar first, fallback to improved if it fails
+    let avatarMesh;
+    try {
+      const humanoidGenerator = new HumanoidAvatarGenerator();
+      avatarMesh = await humanoidGenerator.generateRealisticAvatar(measurements, sceneRef.current);
+    } catch (error) {
+      console.log('Falling back to improved avatar generator');
+      const avatarGenerator = new ImprovedAvatarGenerator();
+      avatarMesh = await avatarGenerator.generateMesh(measurements, sceneRef.current);
+    }
     
     avatarMeshRef.current = avatarMesh;
 
-    const material = new StandardMaterial('avatarMaterial', sceneRef.current);
-    material.diffuseColor = new Color3(0.8, 0.7, 0.6);
-    material.specularColor = new Color3(0.1, 0.1, 0.1);
-    material.wireframe = viewerSettings.showWireframe;
-    
-    avatarMesh.material = material;
+    // Apply better materials if not already applied
+    if (!avatarMesh.material || avatarMesh.material.name === 'default') {
+      const material = new StandardMaterial('avatarMaterial', sceneRef.current);
+      material.diffuseColor = new Color3(0.95, 0.8, 0.7); // Better skin tone
+      material.specularColor = new Color3(0.2, 0.2, 0.2);
+      material.roughness = 0.8;
+      material.wireframe = viewerSettings.showWireframe;
+
+      avatarMesh.material = material;
+    }
   };
 
   const loadClothingItem = async () => {

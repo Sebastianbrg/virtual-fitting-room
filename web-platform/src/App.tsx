@@ -124,10 +124,10 @@ function App() {
               <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-3">
                 Virtual Fitting Room
               </h1>
-              <p className="text-gray-600 text-lg">Experience LiDAR-powered virtual clothing try-on</p>
+              <p className="text-gray-600 text-lg">Experience camera-powered virtual clothing try-on</p>
               <div className="flex items-center justify-center space-x-2 mt-4">
                 <div className="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full font-medium">
-                  🚀 LiDAR Powered
+                  📱 Camera Powered
                 </div>
                 <div className="px-3 py-1 bg-purple-100 text-purple-800 text-sm rounded-full font-medium">
                   🎯 AI Fitting

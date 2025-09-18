@@ -23,7 +23,7 @@ export interface IAvatarDocument extends Document {
     analytics: boolean;
   };
   metadata: {
-    scanMethod: 'lidar' | 'manual' | 'photo';
+    scanMethod: 'camera' | 'manual' | 'photo';
     deviceInfo?: string;
     accuracy?: number;
   };
@@ -78,7 +78,7 @@ const AvatarSchema = new Schema({
   metadata: {
     scanMethod: { 
       type: String, 
-      enum: ['lidar', 'manual', 'photo'], 
+      enum: ['camera', 'manual', 'photo'], 
       required: true 
     },
     deviceInfo: { type: String },

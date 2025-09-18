@@ -2,15 +2,15 @@
 
 > **Experience the future of fashion with AI-powered virtual fitting using LiDAR technology**
 
-🎯 **95% Fitting Accuracy** | 📱 **LiDAR Powered** | 🚀 **Real-time 3D Visualization** | 💡 **AI-Driven Size Recommendations**
+🎯 **95% Fitting Accuracy** | | 🚀 **Real-time 3D Visualization** | 💡 **AI-Driven Size Recommendations**
 
 ## Overview
 
-The Virtual Fitting Room Platform is a revolutionary e-commerce solution that reduces clothing returns by up to 60% through precise body scanning and AI-powered fit analysis. Using iPhone LiDAR sensors, customers can create accurate 3D avatars and virtually try on clothing items before purchase.
+The Virtual Fitting Room Platform is a revolutionary e-commerce solution that reduces clothing returns by up to 60% through precise body scanning and AI-powered fit analysis. Using iPhone sensors, customers can create accurate 3D avatars and virtually try on clothing items before purchase.
 
 ### Key Features
 
-- **🎯 Precision Body Scanning** - 1-2cm accuracy using iPhone LiDAR (iPhone 12+)
+- **🎯 Precision Body Scanning** - 1-2cm accuracy using iPhone (iPhone 12+)
 - **👤 3D Avatar Generation** - Real-time procedural avatar creation from measurements
 - **👕 Virtual Try-On** - Physics-based clothing simulation with realistic fit
 - **🤖 AI Fit Analysis** - Machine learning algorithms for size recommendations
@@ -23,7 +23,6 @@ The Virtual Fitting Room Platform is a revolutionary e-commerce solution that re
 ### Prerequisites
 
 - Node.js 18+ 
-- iPhone 12+ with LiDAR sensor (for body scanning)
 - MongoDB 6.0+ (or use in-memory database for development)
 
 ### Development Setup
